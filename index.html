@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dev Arnav | Portfolio</title>
+    <title>Arnav | Developer Portfolio</title>
+    <meta name="description" content="Arnav - Building custom software, web applications, and security scripts.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
 <body>
     <div class="grid-overlay"></div>
@@ -38,14 +38,14 @@
                 </div>
                 <h1 class="hero-title">
                     <span class="greeting">Hi, I'm</span>
-                    <span class="name" id="user-name">Dev Arnav</span>
+                    <span class="name">Arnav</span>
                 </h1>
-                <p class="hero-description" id="user-bio">Building things for the web & beyond</p>
+                <p class="hero-description">Building custom software, web applications, and security scripts.</p>
                 <div class="hero-actions">
                     <a href="#repos" class="btn-primary">View Projects</a>
-                    <a href="https://github.com/Dev-Arnav95" target="_blank" class="btn-outline">Star My Repos</a>
+                    <a href="mailto:arnav95012@gmail.com" class="btn-outline">Get in Touch</a>
                 </div>
-                <div class="hero-stats" id="hero-stats">
+                <div class="hero-stats">
                     <div class="stat-item">
                         <span class="stat-value" id="stat-repos">--</span>
                         <span class="stat-label">Repositories</span>
@@ -70,17 +70,22 @@
                         </div>
                         <span class="terminal-title">~/portfolio</span>
                     </div>
-                    <div class="terminal-body" id="terminal-text">
+                    <div class="terminal-body">
                         <div class="terminal-line">
                             <span class="terminal-prompt">$</span>
                             <span class="terminal-cmd">whoami</span>
                         </div>
-                        <div class="terminal-line output">Dev-Arnav95</div>
+                        <div class="terminal-line output">Arnav (@Dev-Arnav95)</div>
+                        <div class="terminal-line">
+                            <span class="terminal-prompt">$</span>
+                            <span class="terminal-cmd">cat focus.txt</span>
+                        </div>
+                        <div class="terminal-line output">Web Apps | Custom Tools | Pen Testing | Game Porting</div>
                         <div class="terminal-line">
                             <span class="terminal-prompt">$</span>
                             <span class="terminal-cmd">cat skills.txt</span>
                         </div>
-                        <div class="terminal-line output" id="terminal-skills"></div>
+                        <div class="terminal-line output">Python | HTML5/CSS3 | Git | Linux | Burp Suite</div>
                         <div class="terminal-line">
                             <span class="terminal-prompt">$</span>
                             <span class="terminal-cursor">_</span>
@@ -100,22 +105,22 @@
                     <div class="about-icon">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
                     </div>
-                    <h3>Full-Stack Developer</h3>
-                    <p>Passionate about building end-to-end solutions with modern technologies and clean architecture.</p>
+                    <h3>Web App Builder</h3>
+                    <p>Hobby-building web apps and custom tools with clean, functional code.</p>
                 </div>
                 <div class="about-card glass">
                     <div class="about-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                     </div>
-                    <h3>Open Source Contributor</h3>
-                    <p>Committed to giving back to the community through open source projects and contributions.</p>
+                    <h3>Security Explorer</h3>
+                    <p>Exploring pen testing and security tools like Burp Suite to understand vulnerabilities.</p>
                 </div>
                 <div class="about-card glass">
                     <div class="about-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                     </div>
-                    <h3>Problem Solver</h3>
-                    <p>Love tackling complex challenges and turning ideas into elegant, performant solutions.</p>
+                    <h3>Game Revivalist</h3>
+                    <p>Reviving old games and porting them to the web, plus Java and Python applications.</p>
                 </div>
             </div>
         </section>
@@ -197,8 +202,7 @@
                 <span class="section-tag">// Skills</span>
                 <h2 class="section-title">Tech Stack</h2>
             </div>
-            <div class="skills-grid" id="skills-grid">
-            </div>
+            <div class="skills-grid" id="skills-grid"></div>
         </section>
     </main>
 
@@ -212,11 +216,12 @@
             <p class="footer-text">Built with passion and GitHub API</p>
             <div class="footer-links">
                 <a href="https://github.com/Dev-Arnav95" target="_blank" class="footer-link">GitHub</a>
-                <a href="mailto:your-email@example.com" class="footer-link">Contact</a>
+                <a href="mailto:arnav95012@gmail.com" class="footer-link">Contact</a>
             </div>
         </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

@@ -1,6 +1,28 @@
 const GITHUB_USERNAME = 'Dev-Arnav95';
 const GITHUB_API = 'https://api.github.com';
 
+const FALLBACK_DATA = {
+    user: {
+        name: 'Arnav',
+        bio: 'Building custom software, web applications, and security scripts.',
+        public_repos: 4,
+        followers: 0,
+        following: 0,
+        login: 'Dev-Arnav95'
+    },
+    repos: [
+        {
+            name: 'Dev-Arnav95.github.io',
+            description: 'My developer portfolio website',
+            language: 'CSS',
+            stargazers_count: 0,
+            forks_count: 0,
+            html_url: 'https://github.com/Dev-Arnav95/Dev-Arnav95.github.io',
+            homepage: ''
+        }
+    ]
+};
+
 const LANG_COLORS = {
     JavaScript: '#f1e05a',
     TypeScript: '#3178c6',
@@ -24,7 +46,7 @@ const LANG_COLORS = {
     Shell: '#89e051',
     Dockerfile: '#384d54',
     Makefile: '#427819',
-    Jupyter Notebook: '#DA5B0B',
+    'Jupyter Notebook': '#DA5B0B',
     R: '#198CE7',
     Lua: '#000080',
     Haskell: '#5e5086',
@@ -44,66 +66,85 @@ const LANG_COLORS = {
     Julia: '#a270ba',
     Nim: '#ffc200',
     Crystal: '#000100',
-    Zig: '#ec915c',
     Terraform: '#7B42BC',
     Hugo: '#ff4081',
-    Astro: '#ff5a03',
+    Astro: '#ff5a03'
 };
+
+const TECH_STACK = ['Python', 'HTML5/CSS3', 'Git', 'GitHub', 'Linux', 'Burp Suite'];
 
 let allRepos = [];
 let charts = {};
 
 async function fetchGitHubData() {
     try {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 10000);
+
         const [userRes, reposRes] = await Promise.all([
-            fetch(`${GITHUB_API}/users/${GITHUB_USERNAME}`),
-            fetch(`${GITHUB_API}/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`)
+            fetch(`${GITHUB_API}/users/${GITHUB_USERNAME}`, {
+                signal: controller.signal,
+                headers: { 'Accept': 'application/vnd.github.v3+json' }
+            }),
+            fetch(`${GITHUB_API}/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`, {
+                signal: controller.signal,
+                headers: { 'Accept': 'application/vnd.github.v3+json' }
+            })
         ]);
 
-        if (!userRes.ok || !reposRes.ok) throw new Error('API request failed');
+        clearTimeout(timeout);
+
+        if (!userRes.ok || !reposRes.ok) {
+            console.warn('GitHub API returned error, using fallback data');
+            return FALLBACK_DATA;
+        }
 
         const user = await userRes.json();
         const repos = await reposRes.json();
 
         return { user, repos };
     } catch (error) {
-        console.error('Failed to fetch GitHub data:', error);
-        return null;
+        console.warn('Failed to fetch GitHub data, using fallback:', error.message);
+        return FALLBACK_DATA;
     }
 }
 
 function updateUserProfile(user) {
     const nameEl = document.getElementById('user-name');
-    const bioEl = document.getElementById('user-bio');
-
     if (nameEl && user.name) nameEl.textContent = user.name;
-    if (bioEl && user.bio) bioEl.textContent = user.bio;
 }
 
 function updateStats(user, repos) {
     const totalStars = repos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0);
     const languages = [...new Set(repos.map(r => r.language).filter(Boolean))];
 
-    document.getElementById('stat-repos').textContent = user.public_repos || repos.length;
-    document.getElementById('stat-stars').textContent = totalStars;
-    document.getElementById('stat-followers').textContent = user.followers || 0;
+    const statRepos = document.getElementById('stat-repos');
+    const statStars = document.getElementById('stat-stars');
+    const statFollowers = document.getElementById('stat-followers');
 
-    document.getElementById('metric-stars').textContent = totalStars;
-    document.getElementById('metric-repos').textContent = user.public_repos || repos.length;
-    document.getElementById('metric-followers').textContent = user.followers || 0;
-    document.getElementById('metric-languages').textContent = languages.length;
+    if (statRepos) statRepos.textContent = user.public_repos || repos.length;
+    if (statStars) statStars.textContent = totalStars;
+    if (statFollowers) statFollowers.textContent = user.followers || 0;
 
-    const terminalSkills = document.getElementById('terminal-skills');
-    if (terminalSkills) {
-        terminalSkills.textContent = languages.slice(0, 6).join(' | ');
-    }
+    const metricStars = document.getElementById('metric-stars');
+    const metricRepos = document.getElementById('metric-repos');
+    const metricFollowers = document.getElementById('metric-followers');
+    const metricLanguages = document.getElementById('metric-languages');
+
+    if (metricStars) metricStars.textContent = totalStars;
+    if (metricRepos) metricRepos.textContent = user.public_repos || repos.length;
+    if (metricFollowers) metricFollowers.textContent = user.followers || 0;
+    if (metricLanguages) metricLanguages.textContent = languages.length;
 }
 
 function createMiniChart(canvasId, data, color) {
     const ctx = document.getElementById(canvasId);
     if (!ctx) return;
 
-    const gradient = ctx.getContext('2d').createLinearGradient(0, 0, 0, 60);
+    const canvasCtx = ctx.getContext('2d');
+    if (!canvasCtx) return;
+
+    const gradient = canvasCtx.createLinearGradient(0, 0, 0, 60);
     gradient.addColorStop(0, color + '40');
     gradient.addColorStop(1, color + '05');
 
@@ -145,7 +186,10 @@ function createStarDistributionChart(repos) {
         .slice(0, 10);
 
     if (topRepos.length === 0) {
-        ctx.parentElement.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 40px;">No starred repositories yet</p>';
+        const container = ctx.parentElement;
+        if (container) {
+            container.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 40px; font-family: var(--font-mono); font-size: 0.9rem;">Star your repos to see distribution stats</p>';
+        }
         return;
     }
 
@@ -181,7 +225,7 @@ function createStarDistributionChart(repos) {
                     padding: 12,
                     displayColors: false,
                     callbacks: {
-                        label: (ctx) => `${ctx.raw} stars`
+                        label: (context) => `${context.raw} stars`
                     }
                 }
             },
@@ -200,14 +244,23 @@ function createStarDistributionChart(repos) {
 }
 
 function updateCharts(repos) {
+    if (typeof Chart === 'undefined') {
+        console.warn('Chart.js not loaded, skipping charts');
+        return;
+    }
+
     const totalStars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
     const repoCount = repos.length;
     const languages = [...new Set(repos.map(r => r.language).filter(Boolean))];
 
-    createMiniChart('stars-chart', [totalStars * 0.3, totalStars * 0.5, totalStars * 0.7, totalStars * 0.85, totalStars], '#fbbf24');
+    const starsData = totalStars > 0
+        ? [totalStars * 0.3, totalStars * 0.5, totalStars * 0.7, totalStars * 0.85, totalStars]
+        : [0, 0, 0, 0, 0];
+
+    createMiniChart('stars-chart', starsData, '#fbbf24');
     createMiniChart('repos-chart', [1, 2, 3, Math.floor(repoCount * 0.7), repoCount], '#60a5fa');
-    createMiniChart('followers-chart', [1, 3, 5, 8, 12], '#34d399');
-    createMiniChart('languages-chart', [1, 2, 3, languages.length - 1, languages.length], '#a78bfa');
+    createMiniChart('followers-chart', [0, 0, 0, 0, 0], '#34d399');
+    createMiniChart('languages-chart', [1, 2, 3, Math.max(languages.length - 1, 0), languages.length], '#a78bfa');
 
     createStarDistributionChart(repos);
 }
@@ -217,6 +270,11 @@ function renderRepoCards(repos) {
     if (!grid) return;
 
     grid.innerHTML = '';
+
+    if (repos.length === 0) {
+        grid.innerHTML = '<div class="loading-state"><p>No repositories found</p></div>';
+        return;
+    }
 
     const sortedRepos = [...repos].sort((a, b) => {
         const scoreA = (a.stargazers_count || 0) * 2 + (a.forks_count || 0);
@@ -242,15 +300,15 @@ function renderRepoCards(repos) {
                         <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
                         <path d="M9 18c-4.51 2-5-2-7-2"/>
                     </svg>
-                    ${repo.name}
+                    ${escapeHtml(repo.name)}
                 </div>
             </div>
-            <p class="repo-description">${repo.description || 'No description provided'}</p>
+            <p class="repo-description">${escapeHtml(repo.description || 'No description provided')}</p>
             <div class="repo-footer">
                 ${repo.language ? `
                 <div class="repo-lang">
                     <span class="lang-dot" style="background: ${langColor}"></span>
-                    ${repo.language}
+                    ${escapeHtml(repo.language)}
                 </div>
                 ` : ''}
                 <div class="repo-stat">
@@ -274,6 +332,12 @@ function renderRepoCards(repos) {
     });
 }
 
+function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+}
+
 function createLanguageFilters(repos) {
     const languages = {};
     repos.forEach(repo => {
@@ -285,6 +349,7 @@ function createLanguageFilters(repos) {
     const container = document.getElementById('language-filters');
     if (!container) return;
 
+    container.innerHTML = '';
     const sorted = Object.entries(languages).sort((a, b) => b[1] - a[1]);
 
     sorted.forEach(([lang, count]) => {
@@ -314,54 +379,29 @@ function setupFilters() {
     });
 }
 
-function renderSkillTags(repos) {
+function renderSkillTags() {
     const grid = document.getElementById('skills-grid');
     if (!grid) return;
 
-    const languages = {};
-    repos.forEach(repo => {
-        if (repo.language) {
-            languages[repo.language] = (languages[repo.language] || 0) + 1;
-        }
-    });
+    grid.innerHTML = '';
 
-    const sorted = Object.entries(languages).sort((a, b) => b[1] - a[1]);
-
-    sorted.forEach(([lang, count]) => {
+    TECH_STACK.forEach(tech => {
         const tag = document.createElement('div');
         tag.className = 'skill-tag';
-        tag.innerHTML = `
-            <span class="lang-dot" style="background: ${LANG_COLORS[lang] || '#888'}; width: 8px; height: 8px; border-radius: 50;"></span>
-            ${lang}
-            <span class="skill-count">${count}</span>
-        `;
+        tag.textContent = tech;
         grid.appendChild(tag);
     });
 }
 
-function setupScrollAnimations() {
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('fade-in');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.section-header, .metric-card, .about-card').forEach(el => {
-        el.style.opacity = '0';
-        observer.observe(el);
-    });
-}
-
 async function init() {
+    renderSkillTags();
+
     const data = await fetchGitHubData();
 
     if (!data) {
         document.getElementById('repos-grid').innerHTML = `
             <div class="loading-state">
-                <p>Unable to load GitHub data. Please try again later.</p>
+                <p>Unable to load data. Please try again later.</p>
             </div>
         `;
         return;
@@ -375,9 +415,11 @@ async function init() {
     updateCharts(repos);
     renderRepoCards(repos);
     createLanguageFilters(repos);
-    renderSkillTags(repos);
     setupFilters();
-    setupScrollAnimations();
 }
 
-document.addEventListener('DOMContentLoaded', init);
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+} else {
+    init();
+}
