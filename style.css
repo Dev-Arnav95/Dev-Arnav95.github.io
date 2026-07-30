@@ -861,7 +861,10 @@ section {
 }
 
 .hero-visual {
-    display: none;
+    visibility: hidden;
+    pointer-events: none;
+    height: 0;
+    overflow: hidden;
 }
 
 /* Notes window */
@@ -969,6 +972,10 @@ section {
     }
 
     .hero-visual {
+        visibility: visible;
+        pointer-events: auto;
+        height: auto;
+        overflow: visible;
         display: block;
     }
 
