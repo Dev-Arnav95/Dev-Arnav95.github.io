@@ -5,20 +5,24 @@
 }
 
 :root {
-    --bg-primary: #e8d0a0;
-    --bg-secondary: #debb8a;
-    --bg-card: #d4b080;
-    --grid-color: #d8c498;
+    --bg-primary: #f8e4c0;
+    --bg-secondary: #f2d8aa;
+    --bg-card: #ecce96;
+    --grid-color: #e8c888;
     --text-primary: #1a2744;
     --text-secondary: #3a4a66;
-    --text-muted: #6a7a96;
-    --accent: #c07808;
-    --accent-dim: rgba(192, 120, 8, 0.12);
-    --accent-glow: rgba(192, 120, 8, 0.25);
-    --glass-bg: rgba(222, 187, 138, 0.55);
-    --glass-border: rgba(26, 39, 68, 0.1);
-    --glass-hover: rgba(26, 39, 68, 0.06);
-    --border-subtle: rgba(26, 39, 68, 0.07);
+    --text-muted: #7a6a5a;
+    --accent: #d4860a;
+    --accent-dim: rgba(212, 134, 10, 0.12);
+    --accent-glow: rgba(212, 134, 10, 0.25);
+    --navy: #1a2744;
+    --navy-dim: rgba(26, 39, 68, 0.08);
+    --gray: #9a9080;
+    --gray-dim: rgba(154, 144, 128, 0.2);
+    --glass-bg: rgba(242, 216, 170, 0.5);
+    --glass-border: rgba(26, 39, 68, 0.12);
+    --glass-hover: rgba(26, 39, 68, 0.07);
+    --border-subtle: rgba(26, 39, 68, 0.08);
     --font-mono: 'JetBrains Mono', monospace;
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --radius-sm: 6px;
@@ -103,7 +107,7 @@ body {
     align-items: center;
     justify-content: space-between;
     padding: var(--space-md) var(--space-2xl);
-    background: rgba(232, 208, 160, 0.85);
+    background: rgba(248, 228, 192, 0.85);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border-subtle);
@@ -253,11 +257,11 @@ section {
     align-items: center;
     gap: var(--space-sm);
     padding: 6px 16px;
-    background: var(--accent-dim);
-    border: 1px solid var(--glass-border);
+    background: var(--navy-dim);
+    border: 1px solid rgba(26, 39, 68, 0.12);
     border-radius: 100px;
     font-size: 0.8rem;
-    color: var(--text-secondary);
+    color: var(--navy);
     margin-bottom: var(--space-lg);
 }
 
@@ -436,10 +440,10 @@ section {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--accent-dim);
+    background: var(--navy-dim);
     border-radius: var(--radius-md);
     margin-bottom: var(--space-lg);
-    color: var(--text-primary);
+    color: var(--navy);
 }
 
 .about-card h3 {
@@ -465,6 +469,8 @@ section {
     padding: var(--space-lg);
     transition: all var(--transition-base);
     overflow: hidden;
+    background: var(--gray-dim);
+    border: 1px solid rgba(26, 39, 68, 0.06);
 }
 
 .metric-card:hover {
@@ -535,9 +541,9 @@ section {
 }
 
 .filter-btn.active {
-    background: var(--accent);
+    background: var(--navy);
     color: var(--bg-primary);
-    border-color: var(--accent);
+    border-color: var(--navy);
 }
 
 .repos-grid {
@@ -698,6 +704,7 @@ section {
     z-index: 1;
     border-top: 1px solid var(--border-subtle);
     padding: var(--space-3xl) var(--space-2xl);
+    background: var(--navy-dim);
 }
 
 .footer-content {
@@ -951,12 +958,12 @@ section {
     justify-content: center;
     z-index: 260;
     transition: all var(--transition-base);
-    box-shadow: 0 4px 20px rgba(192, 120, 8, 0.3);
+    box-shadow: 0 4px 20px rgba(212, 134, 10, 0.3);
 }
 
 .notes-toggle:hover {
     transform: scale(1.1);
-    box-shadow: 0 6px 30px rgba(192, 120, 8, 0.4);
+    box-shadow: 0 6px 30px rgba(212, 134, 10, 0.4);
 }
 
 @media (max-width: 768px) {
@@ -1003,7 +1010,7 @@ section {
 }
 
 ::selection {
-    background: rgba(192, 120, 8, 0.3);
+    background: rgba(212, 134, 10, 0.3);
     color: var(--text-primary);
 }
 
