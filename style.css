@@ -831,6 +831,155 @@ section {
     }
 }
 
+/* Draggable windows */
+.draggable {
+    position: fixed;
+    z-index: 200;
+}
+
+.draggable .drag-handle {
+    cursor: grab;
+}
+
+.draggable .drag-handle:active {
+    cursor: grabbing;
+}
+
+.draggable.dragging {
+    transition: none !important;
+}
+
+/* Terminal draggable */
+#terminal-window {
+    position: fixed;
+    top: 50%;
+    right: 5%;
+    transform: translateY(-50%);
+    width: 420px;
+    max-width: 90vw;
+    z-index: 200;
+}
+
+.hero-visual {
+    display: none;
+}
+
+/* Notes window */
+.notes-window {
+    position: fixed;
+    bottom: 80px;
+    right: 24px;
+    width: 320px;
+    height: 380px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: none;
+    flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    z-index: 250;
+}
+
+.notes-window.open {
+    display: flex;
+}
+
+.notes-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid var(--border-subtle);
+    user-select: none;
+}
+
+.notes-title {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    flex: 1;
+}
+
+.notes-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+    transition: color var(--transition-fast);
+}
+
+.notes-close:hover {
+    color: var(--text-primary);
+}
+
+.notes-body {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.7;
+    padding: var(--space-lg);
+    resize: none;
+    outline: none;
+}
+
+.notes-body::placeholder {
+    color: var(--text-muted);
+}
+
+.notes-toggle {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 48px;
+    height: 48px;
+    background: var(--accent);
+    color: var(--bg-primary);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 260;
+    transition: all var(--transition-base);
+    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15);
+}
+
+.notes-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 30px rgba(255, 255, 255, 0.25);
+}
+
+@media (max-width: 768px) {
+    #terminal-window {
+        position: relative;
+        top: auto;
+        right: auto;
+        transform: none;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .hero-visual {
+        display: block;
+    }
+
+    .notes-window {
+        width: calc(100vw - 32px);
+        right: 16px;
+        bottom: 70px;
+        height: 300px;
+    }
+}
+
 ::-webkit-scrollbar {
     width: 6px;
 }

@@ -292,3 +292,94 @@ if (document.readyState === 'loading') {
 } else {
     init();
 }
+
+// --- Draggable Windows ---
+function setupDraggable(elementId) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+
+    const handle = el.querySelector('.drag-handle');
+    if (!handle) return;
+
+    let isDragging = false;
+    let startX, startY, startLeft, startTop;
+
+    function onMouseDown(e) {
+        if (e.target.closest('.notes-close')) return;
+        isDragging = true;
+        el.classList.add('dragging');
+
+        const rect = el.getBoundingClientRect();
+        startX = e.clientX;
+        startY = e.clientY;
+
+        // Convert current right/bottom positioning to left/top
+        if (elementId === 'terminal-window') {
+            startLeft = rect.left;
+            startTop = rect.top;
+        } else {
+            startLeft = rect.left;
+            startTop = rect.top;
+        }
+
+        e.preventDefault();
+    }
+
+    function onMouseMove(e) {
+        if (!isDragging) return;
+
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        el.style.left = (startLeft + dx) + 'px';
+        el.style.top = (startTop + dy) + 'px';
+        el.style.right = 'auto';
+        el.style.transform = 'none';
+    }
+
+    function onMouseUp() {
+        if (!isDragging) return;
+        isDragging = false;
+        el.classList.remove('dragging');
+    }
+
+    handle.addEventListener('mousedown', onMouseDown);
+    document.addEventListener('mousemove', onMouseMove);
+    document.addEventListener('mouseup', onMouseUp);
+}
+
+// --- Notes Window ---
+function setupNotes() {
+    const toggle = document.getElementById('notes-toggle');
+    const notesWindow = document.getElementById('notes-window');
+    const closeBtn = document.getElementById('notes-close');
+    const textarea = document.getElementById('notes-textarea');
+
+    if (!toggle || !notesWindow || !closeBtn || !textarea) return;
+
+    // Load saved notes
+    const saved = localStorage.getItem('arnav-notes');
+    if (saved) textarea.value = saved;
+
+    toggle.addEventListener('click', () => {
+        notesWindow.classList.toggle('open');
+        if (notesWindow.classList.contains('open')) {
+            textarea.focus();
+        }
+    });
+
+    closeBtn.addEventListener('click', () => {
+        notesWindow.classList.remove('open');
+    });
+
+    textarea.addEventListener('input', () => {
+        localStorage.setItem('arnav-notes', textarea.value);
+    });
+}
+
+// Init draggables and notes
+document.addEventListener('DOMContentLoaded', () => {
+    setupDraggable('terminal-window');
+    setupDraggable('notes-window');
+    setupNotes();
+});
