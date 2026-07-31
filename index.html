@@ -6,239 +6,157 @@
     <title>Arnav | Developer Portfolio</title>
     <meta name="description" content="Arnav - Building custom software, web applications, and security scripts.">
     <link rel="icon" type="image/png" href="final_last_try_100_pfp.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=7">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
-    <div class="grid-overlay"></div>
-    <div class="noise-overlay"></div>
+    <!-- Floating pixel decorations -->
+    <div class="pixel-decor">
+        <span class="px px-1"></span>
+        <span class="px px-2"></span>
+        <span class="px px-3"></span>
+        <span class="px px-4"></span>
+        <span class="px px-5"></span>
+        <span class="px px-6"></span>
+        <span class="px px-7"></span>
+        <span class="px px-8"></span>
+        <span class="px px-9"></span>
+        <span class="px px-10"></span>
+        <span class="px px-11"></span>
+        <span class="px px-12"></span>
+    </div>
 
+    <!-- Nav -->
     <nav class="navbar">
-        <div class="nav-brand">
-            <span class="brand-bracket">{</span>
-            <span class="brand-name">Dev-Arnav</span>
-            <span class="brand-bracket">}</span>
+        <div class="nav-logo">
+            <svg viewBox="0 0 40 30" fill="none" width="40" height="30">
+                <path d="M2 24 C8 18, 14 22, 20 16 C26 10, 32 14, 38 8" stroke="#1a2744" stroke-width="4" stroke-linecap="round"/>
+                <path d="M2 28 C8 22, 14 26, 20 20 C26 14, 32 18, 38 12" stroke="#1a2744" stroke-width="4" stroke-linecap="round"/>
+            </svg>
         </div>
-        <div class="nav-links">
-            <a href="#about" class="nav-link">About</a>
-            <a href="#stats" class="nav-link">Stats</a>
-            <a href="#repos" class="nav-link">Repos</a>
-            <a href="#skills" class="nav-link">Skills</a>
+        <div class="nav-actions">
+            <a href="mailto:arnav95012@gmail.com" class="btn-navy">CONTACT ME</a>
+            <a href="#repos" class="btn-orange">MY PROJECTS</a>
         </div>
-        <a href="https://github.com/Dev-Arnav95" target="_blank" class="btn-outline nav-cta">GitHub</a>
     </nav>
 
-    <main>
-        <section id="hero" class="hero">
-            <div class="hero-content">
-                <div class="hero-badge">
-                    <span class="badge-dot"></span>
-                    <span>Open to opportunities</span>
-                </div>
-                <h1 class="hero-title">
-                    <span class="greeting">Hi, I'm</span>
-                    <span class="name">Arnav</span>
-                </h1>
-                <p class="hero-description">Building custom software, web applications, and security scripts.</p>
-                <div class="hero-actions">
-                    <a href="#repos" class="btn-primary">View Projects</a>
-                    <a href="mailto:arnav95012@gmail.com" class="btn-outline">Get in Touch</a>
-                </div>
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <span class="stat-value" id="stat-repos">--</span>
-                        <span class="stat-label">Repositories</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-value" id="stat-stars">--</span>
-                        <span class="stat-label">Total Stars</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-value" id="stat-followers">--</span>
-                        <span class="stat-label">Followers</span>
-                    </div>
-                </div>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="hero-line-1">HI THERE!</span>
+                <span class="hero-line-2">I'M ARNAV</span>
+            </h1>
+            <p class="hero-sub">Building custom software, web applications, and security scripts.</p>
+            <div class="hero-tags">
+                <span class="tag">Python</span>
+                <span class="tag">HTML5/CSS3</span>
+                <span class="tag">Git</span>
+                <span class="tag">Linux</span>
+                <span class="tag">Burp Suite</span>
             </div>
-            <div class="hero-visual">
-                <div class="terminal-window draggable" id="terminal-window">
-                    <div class="terminal-header drag-handle">
-                        <div class="terminal-dots">
-                            <span class="dot red"></span>
-                            <span class="dot yellow"></span>
-                            <span class="dot green"></span>
-                        </div>
-                        <span class="terminal-title">~/portfolio</span>
-                    </div>
-                    <div class="terminal-body">
-                        <div class="terminal-line">
-                            <span class="terminal-prompt">$</span>
-                            <span class="terminal-cmd">whoami</span>
-                        </div>
-                        <div class="terminal-line output">Arnav (@Dev-Arnav95)</div>
-                        <div class="terminal-line">
-                            <span class="terminal-prompt">$</span>
-                            <span class="terminal-cmd">cat focus.txt</span>
-                        </div>
-                        <div class="terminal-line output">Web Apps | Custom Tools | Pen Testing | Game Porting</div>
-                        <div class="terminal-line">
-                            <span class="terminal-prompt">$</span>
-                            <span class="terminal-cmd">cat skills.txt</span>
-                        </div>
-                        <div class="terminal-line output">Python | HTML5/CSS3 | Git | Linux | Burp Suite</div>
-                        <div class="terminal-line">
-                            <span class="terminal-prompt">$</span>
-                            <span class="terminal-cursor">_</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        </div>
+    </section>
 
-        <section id="about" class="about section">
-            <div class="section-header">
-                <span class="section-tag">// About</span>
-                <h2 class="section-title">Who I Am</h2>
+    <!-- About -->
+    <section class="section" id="about">
+        <div class="section-title-wrap">
+            <h2 class="section-title">ABOUT ME</h2>
+            <span class="title-underline"></span>
+        </div>
+        <div class="about-grid">
+            <div class="about-card">
+                <div class="card-icon navy">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </div>
+                <h3>WEB APP BUILDER</h3>
+                <p>Hobby-building web apps and custom tools with clean, functional code.</p>
             </div>
-            <div class="about-grid">
-                <div class="about-card glass">
-                    <div class="about-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-                    </div>
-                    <h3>Web App Builder</h3>
-                    <p>Hobby-building web apps and custom tools with clean, functional code.</p>
+            <div class="about-card">
+                <div class="card-icon orange">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 </div>
-                <div class="about-card glass">
-                    <div class="about-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    </div>
-                    <h3>Security Explorer</h3>
-                    <p>Exploring pen testing and security tools like Burp Suite to understand vulnerabilities.</p>
-                </div>
-                <div class="about-card glass">
-                    <div class="about-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                    </div>
-                    <h3>Game Revivalist</h3>
-                    <p>Reviving old games and porting them to the web, plus Java and Python applications.</p>
-                </div>
+                <h3>SECURITY EXPLORER</h3>
+                <p>Exploring pen testing and security tools like Burp Suite to understand vulnerabilities.</p>
             </div>
-        </section>
+            <div class="about-card">
+                <div class="card-icon navy">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </div>
+                <h3>GAME REVIVALIST</h3>
+                <p>Reviving old games and porting them to the web, plus Java and Python applications.</p>
+            </div>
+        </div>
+    </section>
 
-        <section id="stats" class="stats section">
-            <div class="section-header">
-                <span class="section-tag">// Stats</span>
-                <h2 class="section-title">GitHub Metrics</h2>
+    <!-- Repos -->
+    <section class="section" id="repos">
+        <div class="section-title-wrap">
+            <h2 class="section-title">PROJECTS</h2>
+            <span class="title-underline"></span>
+        </div>
+        <div class="repos-filter">
+            <button class="filter-btn active" data-lang="all">ALL</button>
+            <div id="language-filters"></div>
+        </div>
+        <div class="repos-grid" id="repos-grid">
+            <div class="loading-state">
+                <p class="loading-text">LOADING PROJECTS...</p>
             </div>
-            <div class="stats-grid">
-                <div class="metric-card glass">
-                    <div class="metric-header">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                        <span>Total Stars</span>
-                    </div>
-                    <div class="metric-value" id="metric-stars">0</div>
-                    <div class="metric-chart">
-                        <canvas id="stars-chart" height="60"></canvas>
-                    </div>
-                </div>
-                <div class="metric-card glass">
-                    <div class="metric-header">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                        <span>Public Repos</span>
-                    </div>
-                    <div class="metric-value" id="metric-repos">0</div>
-                    <div class="metric-chart">
-                        <canvas id="repos-chart" height="60"></canvas>
-                    </div>
-                </div>
-                <div class="metric-card glass">
-                    <div class="metric-header">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                        <span>Followers</span>
-                    </div>
-                    <div class="metric-value" id="metric-followers">0</div>
-                    <div class="metric-chart">
-                        <canvas id="followers-chart" height="60"></canvas>
-                    </div>
-                </div>
-                <div class="metric-card glass">
-                    <div class="metric-header">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                        <span>Languages</span>
-                    </div>
-                    <div class="metric-value" id="metric-languages">0</div>
-                    <div class="metric-chart">
-                        <canvas id="languages-chart" height="60"></canvas>
-                    </div>
-                </div>
-            </div>
-            <div class="chart-section glass">
-                <h3 class="chart-title">Star Distribution by Repository</h3>
-                <div class="chart-container">
-                    <canvas id="star-distribution-chart" height="200"></canvas>
-                </div>
-            </div>
-        </section>
+        </div>
+    </section>
 
-        <section id="repos" class="repos section">
-            <div class="section-header">
-                <span class="section-tag">// Repositories</span>
-                <h2 class="section-title">My Projects</h2>
-            </div>
-            <div class="repos-filter">
-                <button class="filter-btn active" data-lang="all">All</button>
-                <div id="language-filters"></div>
-            </div>
-            <div class="repos-grid" id="repos-grid">
-                <div class="loading-state">
-                    <div class="loading-spinner"></div>
-                    <p>Loading repositories...</p>
-                </div>
-            </div>
-        </section>
+    <!-- Skills -->
+    <section class="section" id="skills">
+        <div class="section-title-wrap">
+            <h2 class="section-title">SKILLS</h2>
+            <span class="title-underline"></span>
+        </div>
+        <div class="skills-grid" id="skills-grid"></div>
+    </section>
 
-        <section id="skills" class="skills section">
-            <div class="section-header">
-                <span class="section-tag">// Skills</span>
-                <h2 class="section-title">Tech Stack</h2>
+    <!-- Stats -->
+    <section class="section" id="stats">
+        <div class="section-title-wrap">
+            <h2 class="section-title">GITHUB STATS</h2>
+            <span class="title-underline"></span>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card navy-bg">
+                <div class="stat-label">REPOS</div>
+                <div class="stat-value" id="stat-repos">--</div>
             </div>
-            <div class="skills-grid" id="skills-grid"></div>
-        </section>
-    </main>
+            <div class="stat-card orange-bg">
+                <div class="stat-label">STARS</div>
+                <div class="stat-value" id="stat-stars">--</div>
+            </div>
+            <div class="stat-card navy-bg">
+                <div class="stat-label">FOLLOWERS</div>
+                <div class="stat-value" id="stat-followers">--</div>
+            </div>
+            <div class="stat-card orange-bg">
+                <div class="stat-label">LANGUAGES</div>
+                <div class="stat-value" id="stat-languages">--</div>
+            </div>
+        </div>
+    </section>
 
-    <div class="notes-window draggable" id="notes-window">
-        <div class="notes-header drag-handle">
-            <div class="terminal-dots">
-                <span class="dot red"></span>
-                <span class="dot yellow"></span>
-                <span class="dot green"></span>
-            </div>
-            <span class="notes-title">notes.txt</span>
-            <button class="notes-close" id="notes-close">&times;</button>
+    <!-- Notes -->
+    <div class="notes-window" id="notes-window">
+        <div class="notes-header" id="notes-drag-handle">
+            <span class="notes-title">NOTES.TXT</span>
+            <button class="notes-close" id="notes-close">X</button>
         </div>
         <textarea class="notes-body" id="notes-textarea" placeholder="Write something about Arnav..."></textarea>
     </div>
-    <button class="notes-toggle" id="notes-toggle" title="Open notes.txt">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-    </button>
+    <button class="notes-toggle" id="notes-toggle">+</button>
 
+    <!-- Footer -->
     <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-brand">
-                <span class="brand-bracket">{</span>
-                <span class="brand-name">Dev-Arnav</span>
-                <span class="brand-bracket">}</span>
-            </div>
-            <p class="footer-text">Built with passion</p>
-            <div class="footer-links">
-                <a href="https://github.com/Dev-Arnav95" target="_blank" class="footer-link">GitHub</a>
-                <a href="mailto:arnav95012@gmail.com" class="footer-link">Contact</a>
-            </div>
-        </div>
+        <p class="footer-text">@Dev-Arnav95</p>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
-    <script src="script.js?v=4" defer></script>
+    <script src="script.js?v=5" defer></script>
 </body>
 </html>
