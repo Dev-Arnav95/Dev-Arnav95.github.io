@@ -594,7 +594,34 @@ body {
     font-family: var(--font-pixel);
     font-size: 7px;
     color: var(--gray);
+}
+
+.chat-msg-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     margin-top: 4px;
+}
+
+.chat-delete {
+    background: none;
+    border: 1px solid #e74c3c;
+    color: #e74c3c;
+    font-family: var(--font-pixel);
+    font-size: 7px;
+    cursor: pointer;
+    padding: 2px 4px;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.chat-msg:hover .chat-delete {
+    opacity: 1;
+}
+
+.chat-delete:hover {
+    background: #e74c3c;
+    color: var(--beige);
 }
 
 .chat-msg.empty-state {

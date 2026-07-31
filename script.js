@@ -34,6 +34,7 @@ function setText(id, val) {
 const SUPABASE_URL = 'https://bhlmqswnxuwxhdswyaod.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJobG1xc3dueHV3eGhkc3d5YW9kIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU0NzE1OTMsImV4cCI6MjEwMTA0NzU5M30.47JWZojRHAvanT80pEJka-KY1cZ_Auk3kwF34DQHPD0';
 let sbClient = null;
+let myIP = '';
 
 function getSupabase() {
     if (sbClient) return sbClient;
@@ -44,17 +45,41 @@ function getSupabase() {
     return null;
 }
 
+async function fetchMyIP() {
+    try {
+        const res = await fetch('https://api.ipify.org?format=json');
+        const data = await res.json();
+        myIP = data.ip || '';
+    } catch { myIP = ''; }
+}
+
 // --- Chat ---
 function renderChatMessage(msg) {
     const time = new Date(msg.created_at);
     const timeStr = time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const isMine = myIP && msg.ip === myIP;
     return `
-        <div class="chat-msg">
+        <div class="chat-msg" data-id="${msg.id}">
             <div class="chat-msg-name">${escapeHtml(msg.name)}</div>
             <div class="chat-msg-text">${escapeHtml(msg.message)}</div>
-            <div class="chat-msg-time">${timeStr}</div>
+            <div class="chat-msg-footer">
+                <span class="chat-msg-time">${timeStr}</span>
+                ${isMine ? `<button class="chat-delete" onclick="deleteMessage('${msg.id}')">✕</button>` : ''}
+            </div>
         </div>
     `;
+}
+
+async function deleteMessage(id) {
+    const sb = getSupabase();
+    if (!sb) return;
+    const { error } = await sb.from('messages').delete().eq('id', id);
+    if (error) {
+        console.warn('Delete error:', error.message);
+        return;
+    }
+    const el = document.querySelector(`.chat-msg[data-id="${id}"]`);
+    if (el) el.remove();
 }
 
 async function loadMessages() {
@@ -94,7 +119,7 @@ async function sendMessage() {
     const message = msgInput.value.trim();
     if (!name || !message) return;
 
-    const { error } = await sb.from('messages').insert({ name, message });
+    const { error } = await sb.from('messages').insert({ name, message, ip: myIP });
     if (error) {
         console.warn('Chat send error:', error.message);
         return;
@@ -107,7 +132,7 @@ async function sendMessage() {
         container.innerHTML = '';
     }
     container.insertAdjacentHTML('beforeend', renderChatMessage({
-        name, message, created_at: new Date().toISOString()
+        id: 'temp-' + Date.now(), name, message, ip: myIP, created_at: new Date().toISOString()
     }));
     container.scrollTop = container.scrollHeight;
 }
@@ -262,6 +287,7 @@ function renderSkillTags() {
 async function init() {
     renderSkillTags();
     setupChat();
+    fetchMyIP();
 
     const data = await fetchGitHubData();
     if (!data) {

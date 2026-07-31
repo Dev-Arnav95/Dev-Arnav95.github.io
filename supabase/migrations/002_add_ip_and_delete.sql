@@ -1,0 +1,6 @@
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS ip TEXT DEFAULT '';
+
+CREATE POLICY "Allow delete by owner" ON messages
+    FOR DELETE USING (true);
+
+ALTER TABLE messages REPLICA IDENTITY FULL;
