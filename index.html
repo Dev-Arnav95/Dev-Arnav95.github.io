@@ -141,21 +141,31 @@
         </div>
     </section>
 
-    <!-- Notes -->
-    <div class="notes-window" id="notes-window">
-        <div class="notes-header" id="notes-drag-handle">
-            <span class="notes-title">NOTES.TXT</span>
-            <button class="notes-close" id="notes-close">X</button>
+    <!-- Chat -->
+    <div class="chat-window" id="chat-window">
+        <div class="chat-header" id="chat-drag-handle">
+            <span class="chat-title">LEAVE A NOTE</span>
+            <button class="chat-close" id="chat-close">X</button>
         </div>
-        <textarea class="notes-body" id="notes-textarea" placeholder="Write something about Arnav..."></textarea>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-input-area">
+            <input type="text" class="chat-name-input" id="chat-name" placeholder="YOUR NAME" maxlength="30">
+            <div class="chat-input-row">
+                <input type="text" class="chat-msg-input" id="chat-msg" placeholder="PROJECT IDEA / COMMENT..." maxlength="300">
+                <button class="chat-send" id="chat-send">></button>
+            </div>
+        </div>
     </div>
-    <button class="notes-toggle" id="notes-toggle">+</button>
+    <button class="chat-toggle" id="chat-toggle">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </button>
 
     <!-- Footer -->
     <footer class="footer">
         <p class="footer-text">@Dev-Arnav95</p>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
     <script src="script.js?v=5" defer></script>
 </body>

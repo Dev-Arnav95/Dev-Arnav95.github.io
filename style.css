@@ -505,13 +505,13 @@ body {
     font-size: 28px;
 }
 
-/* ===== NOTES ===== */
-.notes-window {
+/* ===== CHAT ===== */
+.chat-window {
     position: fixed;
     bottom: 80px;
     right: 24px;
-    width: 300px;
-    height: 360px;
+    width: 360px;
+    height: 480px;
     background: var(--light);
     border: 3px solid var(--navy);
     display: none;
@@ -519,11 +519,11 @@ body {
     z-index: 250;
 }
 
-.notes-window.open {
+.chat-window.open {
     display: flex;
 }
 
-.notes-header {
+.chat-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -534,17 +534,17 @@ body {
     user-select: none;
 }
 
-.notes-header:active {
+.chat-header:active {
     cursor: grabbing;
 }
 
-.notes-title {
+.chat-title {
     font-family: var(--font-pixel);
     font-size: 9px;
     letter-spacing: 1px;
 }
 
-.notes-close {
+.chat-close {
     font-family: var(--font-pixel);
     font-size: 10px;
     background: none;
@@ -554,28 +554,118 @@ body {
     padding: 0 4px;
 }
 
-.notes-close:hover {
+.chat-close:hover {
     color: var(--orange);
 }
 
-.notes-body {
+.chat-messages {
     flex: 1;
-    background: transparent;
-    border: none;
-    color: var(--navy);
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: rgba(26, 39, 68, 0.03);
+}
+
+.chat-msg {
+    background: var(--bg);
+    border: 2px solid var(--navy);
+    padding: 10px 12px;
+}
+
+.chat-msg-name {
+    font-family: var(--font-pixel);
+    font-size: 8px;
+    color: var(--orange);
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+}
+
+.chat-msg-text {
     font-family: var(--font-retro);
-    font-size: 18px;
-    line-height: 1.8;
-    padding: 16px;
-    resize: none;
+    font-size: 17px;
+    color: var(--navy);
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.chat-msg-time {
+    font-family: var(--font-pixel);
+    font-size: 7px;
+    color: var(--gray);
+    margin-top: 4px;
+}
+
+.chat-msg.empty-state {
+    text-align: center;
+    border-style: dashed;
+}
+
+.chat-input-area {
+    border-top: 2px solid var(--navy);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--bg);
+}
+
+.chat-name-input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 2px solid var(--navy);
+    background: var(--light);
+    color: var(--navy);
+    font-family: var(--font-pixel);
+    font-size: 8px;
+    letter-spacing: 0.5px;
     outline: none;
 }
 
-.notes-body::placeholder {
+.chat-name-input::placeholder {
     color: var(--gray);
 }
 
-.notes-toggle {
+.chat-input-row {
+    display: flex;
+    gap: 6px;
+}
+
+.chat-msg-input {
+    flex: 1;
+    padding: 8px 10px;
+    border: 2px solid var(--navy);
+    background: var(--light);
+    color: var(--navy);
+    font-family: var(--font-retro);
+    font-size: 16px;
+    outline: none;
+}
+
+.chat-msg-input::placeholder {
+    color: var(--gray);
+}
+
+.chat-send {
+    width: 40px;
+    background: var(--orange);
+    border: 2px solid var(--navy);
+    color: var(--navy);
+    font-family: var(--font-pixel);
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+}
+
+.chat-send:hover {
+    background: var(--dark-orange);
+}
+
+.chat-toggle {
     position: fixed;
     bottom: 24px;
     right: 24px;
@@ -584,8 +674,6 @@ body {
     background: var(--navy);
     color: var(--bg);
     border: 3px solid var(--navy);
-    font-family: var(--font-pixel);
-    font-size: 18px;
     cursor: pointer;
     z-index: 260;
     transition: all 0.2s;
@@ -594,10 +682,18 @@ body {
     justify-content: center;
 }
 
-.notes-toggle:hover {
+.chat-toggle:hover {
     background: var(--orange);
     border-color: var(--orange);
     color: var(--navy);
+}
+
+.chat-messages::-webkit-scrollbar {
+    width: 5px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: var(--gray);
 }
 
 /* ===== FOOTER ===== */
@@ -652,7 +748,7 @@ body {
         padding: 100px 20px;
     }
 
-    .notes-window {
+    .chat-window {
         width: calc(100vw - 32px);
         right: 16px;
         bottom: 80px;

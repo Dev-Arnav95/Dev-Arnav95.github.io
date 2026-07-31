@@ -30,6 +30,151 @@ function setText(id, val) {
     if (el) el.textContent = val;
 }
 
+// --- Supabase ---
+const SUPABASE_URL = 'https://bhlmqswnxuwxhdswyaod.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJobG1xc3dueHV3eGhkc3d5YW9kIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU0NzE1OTMsImV4cCI6MjEwMTA0NzU5M30.47JWZojRHAvanT80pEJka-KY1cZ_Auk3kwF34DQHPD0';
+let supabase = null;
+
+function getSupabase() {
+    if (supabase) return supabase;
+    if (window.supabase && window.supabase.createClient) {
+        supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+        return supabase;
+    }
+    return null;
+}
+
+// --- Chat ---
+function renderChatMessage(msg) {
+    const time = new Date(msg.created_at);
+    const timeStr = time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    return `
+        <div class="chat-msg">
+            <div class="chat-msg-name">${escapeHtml(msg.name)}</div>
+            <div class="chat-msg-text">${escapeHtml(msg.message)}</div>
+            <div class="chat-msg-time">${timeStr}</div>
+        </div>
+    `;
+}
+
+async function loadMessages() {
+    const sb = getSupabase();
+    const container = document.getElementById('chat-messages');
+    if (!sb || !container) return;
+
+    const { data, error } = await sb
+        .from('messages')
+        .select('*')
+        .order('created_at', { ascending: true })
+        .limit(100);
+
+    if (error) {
+        console.warn('Chat load error:', error.message);
+        container.innerHTML = '<div class="chat-msg empty-state"><div class="chat-msg-text">UNABLE TO LOAD MESSAGES</div></div>';
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        container.innerHTML = '<div class="chat-msg empty-state"><div class="chat-msg-text">NO MESSAGES YET. BE THE FIRST!</div></div>';
+        return;
+    }
+
+    container.innerHTML = data.map(renderChatMessage).join('');
+    container.scrollTop = container.scrollHeight;
+}
+
+async function sendMessage() {
+    const sb = getSupabase();
+    const nameInput = document.getElementById('chat-name');
+    const msgInput = document.getElementById('chat-msg');
+    const container = document.getElementById('chat-messages');
+    if (!sb || !nameInput || !msgInput || !container) return;
+
+    const name = nameInput.value.trim();
+    const message = msgInput.value.trim();
+    if (!name || !message) return;
+
+    const { error } = await sb.from('messages').insert({ name, message });
+    if (error) {
+        console.warn('Chat send error:', error.message);
+        return;
+    }
+
+    msgInput.value = '';
+
+    // Optimistic add
+    if (container.querySelector('.empty-state')) {
+        container.innerHTML = '';
+    }
+    container.insertAdjacentHTML('beforeend', renderChatMessage({
+        name, message, created_at: new Date().toISOString()
+    }));
+    container.scrollTop = container.scrollHeight;
+}
+
+function setupChat() {
+    const toggle = document.getElementById('chat-toggle');
+    const chatWindow = document.getElementById('chat-window');
+    const closeBtn = document.getElementById('chat-close');
+    const sendBtn = document.getElementById('chat-send');
+    const msgInput = document.getElementById('chat-msg');
+    const dragHandle = document.getElementById('chat-drag-handle');
+
+    if (!toggle || !chatWindow) return;
+
+    toggle.addEventListener('click', async () => {
+        chatWindow.classList.toggle('open');
+        if (chatWindow.classList.contains('open')) {
+            await loadMessages();
+            msgInput?.focus();
+        }
+    });
+
+    closeBtn?.addEventListener('click', () => chatWindow.classList.remove('open'));
+    sendBtn?.addEventListener('click', sendMessage);
+    msgInput?.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendMessage();
+        }
+    });
+
+    // Drag
+    if (dragHandle) {
+        let isDragging = false, startX, startY, startLeft, startTop;
+        dragHandle.addEventListener('mousedown', e => {
+            if (e.target === closeBtn) return;
+            isDragging = true;
+            const rect = chatWindow.getBoundingClientRect();
+            startX = e.clientX; startY = e.clientY;
+            startLeft = rect.left; startTop = rect.top;
+            e.preventDefault();
+        });
+        document.addEventListener('mousemove', e => {
+            if (!isDragging) return;
+            chatWindow.style.left = (startLeft + e.clientX - startX) + 'px';
+            chatWindow.style.top = (startTop + e.clientY - startY) + 'px';
+            chatWindow.style.right = 'auto';
+        });
+        document.addEventListener('mouseup', () => { isDragging = false; });
+    }
+
+    // Realtime subscription
+    const sb = getSupabase();
+    if (sb) {
+        sb.channel('messages')
+            .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, payload => {
+                if (chatWindow.classList.contains('open')) {
+                    const empty = container?.querySelector('.empty-state');
+                    if (empty) container.innerHTML = '';
+                    container?.insertAdjacentHTML('beforeend', renderChatMessage(payload.new));
+                    container.scrollTop = container.scrollHeight;
+                }
+            })
+            .subscribe();
+    }
+}
+
 // --- GitHub API ---
 async function fetchGitHubData() {
     try {
@@ -112,52 +257,10 @@ function renderSkillTags() {
     grid.innerHTML = TECH_STACK.map(t => `<div class="skill-tag">${escapeHtml(t)}</div>`).join('');
 }
 
-// --- Notes ---
-function setupNotes() {
-    const toggle = document.getElementById('notes-toggle');
-    const notesWindow = document.getElementById('notes-window');
-    const closeBtn = document.getElementById('notes-close');
-    const textarea = document.getElementById('notes-textarea');
-    const dragHandle = document.getElementById('notes-drag-handle');
-
-    if (!toggle || !notesWindow || !closeBtn || !textarea) return;
-
-    const saved = localStorage.getItem('arnav-notes');
-    if (saved) textarea.value = saved;
-
-    toggle.addEventListener('click', () => {
-        notesWindow.classList.toggle('open');
-        if (notesWindow.classList.contains('open')) textarea.focus();
-    });
-
-    closeBtn.addEventListener('click', () => notesWindow.classList.remove('open'));
-    textarea.addEventListener('input', () => localStorage.setItem('arnav-notes', textarea.value));
-
-    // Drag
-    if (dragHandle) {
-        let isDragging = false, startX, startY, startLeft, startTop;
-        dragHandle.addEventListener('mousedown', e => {
-            if (e.target === closeBtn) return;
-            isDragging = true;
-            const rect = notesWindow.getBoundingClientRect();
-            startX = e.clientX; startY = e.clientY;
-            startLeft = rect.left; startTop = rect.top;
-            e.preventDefault();
-        });
-        document.addEventListener('mousemove', e => {
-            if (!isDragging) return;
-            notesWindow.style.left = (startLeft + e.clientX - startX) + 'px';
-            notesWindow.style.top = (startTop + e.clientY - startY) + 'px';
-            notesWindow.style.right = 'auto';
-        });
-        document.addEventListener('mouseup', () => { isDragging = false; });
-    }
-}
-
 // --- Init ---
 async function init() {
     renderSkillTags();
-    setupNotes();
+    setupChat();
 
     const data = await fetchGitHubData();
     if (!data) {
