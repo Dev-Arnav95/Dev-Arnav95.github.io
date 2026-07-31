@@ -33,13 +33,13 @@ function setText(id, val) {
 // --- Supabase ---
 const SUPABASE_URL = 'https://bhlmqswnxuwxhdswyaod.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJobG1xc3dueHV3eGhkc3d5YW9kIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU0NzE1OTMsImV4cCI6MjEwMTA0NzU5M30.47JWZojRHAvanT80pEJka-KY1cZ_Auk3kwF34DQHPD0';
-let supabase = null;
+let sbClient = null;
 
 function getSupabase() {
-    if (supabase) return supabase;
+    if (sbClient) return sbClient;
     if (window.supabase && window.supabase.createClient) {
-        supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
-        return supabase;
+        sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+        return sbClient;
     }
     return null;
 }
@@ -161,14 +161,15 @@ function setupChat() {
 
     // Realtime subscription
     const sb = getSupabase();
+    const chatMsgs = document.getElementById('chat-messages');
     if (sb) {
         sb.channel('messages')
             .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, payload => {
                 if (chatWindow.classList.contains('open')) {
-                    const empty = container?.querySelector('.empty-state');
-                    if (empty) container.innerHTML = '';
-                    container?.insertAdjacentHTML('beforeend', renderChatMessage(payload.new));
-                    container.scrollTop = container.scrollHeight;
+                    const empty = chatMsgs?.querySelector('.empty-state');
+                    if (empty) chatMsgs.innerHTML = '';
+                    chatMsgs?.insertAdjacentHTML('beforeend', renderChatMessage(payload.new));
+                    chatMsgs.scrollTop = chatMsgs.scrollHeight;
                 }
             })
             .subscribe();
